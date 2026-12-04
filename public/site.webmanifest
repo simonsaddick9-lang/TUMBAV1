@@ -1,0 +1,18 @@
+{
+  "name": "TUMBA SHOP — Campus Marketplace",
+  "short_name": "TUMBA SHOP",
+  "description": "Buy and sell with fellow students in Rwanda.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#059669",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

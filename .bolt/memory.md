@@ -6,6 +6,7 @@
 - Sellers manage listings through a listing form and have a public-facing seller dashboard.
 - Admins have site-wide management capabilities: editing global support contact details, and deleting a user's products (bulk, per-user).
 - Home page includes hero, hot-deals carousel, categories, and product grid sections.
+- Production site is deployed at **https://tumbav-1.vercel.app/** (Vercel).
 
 ## Brand personality & voice
 
@@ -24,7 +25,7 @@
 - Admin panel has a clearly labeled "Delete listings" action beside each user, with a confirmation dialog before bulk removal.
 - Footer on every page shows support email/phone as tappable links (mailto/tel); empty values hidden with Tumba Shop name fallback.
 - Admin-only support contact editor opens via a life-ring icon in the header; two-field form (email, phone) with Publish button; takes effect immediately.
-- **Mobile responsiveness is a priority** (user explicitly requested standard phone responsiveness after overflow issues). Applied fixes to reuse: constrain all major sections (header, hero, carousel, categories, product grid, footer) to viewport width; prevent horizontal overflow at document root; wrap long footer contact text on narrow phones; carousel locked to viewport width.
+- **Mobile responsiveness is a priority**. Applied fixes to reuse: constrain all major sections (header, hero, carousel, categories, product grid, footer) to viewport width; prevent horizontal overflow at document root; wrap long footer contact text on narrow phones; carousel locked to viewport width.
 
 ## Decisions, constraints & rationale
 
@@ -37,6 +38,10 @@
 - Support email/phone stored as site-wide settings keys; DB policies allow admin-only writes, public reads.
 - Admin-status check is an RPC requiring a grant to authenticated users (fixed after a permission error appeared in browser diagnostics); keep this grant in mind for admin features.
 - Storage backend requires live sign-in + real file to fully verify uploads.
+- **SEO setup added** for the Vercel domain: Google-friendly title/description, canonical URL, Open Graph + Twitter metadata, structured website data (JSON-LD), custom favicon, web app manifest, `robots.txt`, `sitemap.xml`. Replaced Vite placeholder icon and Bolt default social preview.
+- Hashtags are not a Google ranking factor; advised user that titles, descriptions, page text, and regular listings matter more.
+- Pending from user: Google Search Console HTML-tag verification code (user to send it back for insertion into the head).
+- Advised GSC workflow: add URL-prefix property for the live domain → HTML-tag verification → submit `sitemap.xml` in Sitemaps → URL Inspection + "Request indexing" on the homepage; indexing may take days.
 
 ## Open questions & assumptions
 
@@ -46,3 +51,4 @@
 - Seller dashboard route/search discoverability beyond "View all items from this seller" not detailed.
 - Assumption: Supabase is configured for auth, db, and file storage.
 - Whether user will relax Supabase's password policy (below 6 chars) is unresolved; app cannot do this.
+- GSC verification code not yet provided by user; site not yet verified or indexed.
