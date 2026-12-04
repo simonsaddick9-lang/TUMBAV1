@@ -170,7 +170,7 @@ export default function Marketplace({ onRequireAuth }: Props) {
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center">
               <ShoppingBag className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
             </div>
-            <span className="text-lg sm:text-xl font-bold text-gray-900 hidden xs:block sm:block">TUMBA SHOP</span>
+            <span className="text-sm sm:text-xl font-bold text-gray-900 whitespace-nowrap">TUMBA SHOP</span>
           </div>
 
           {/* Search bar — inline on desktop */}
