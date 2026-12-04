@@ -32,7 +32,7 @@ export default function FeaturedCarousel({ items, onSelect }: Props) {
 
   return (
     <div
-      className="relative overflow-hidden bg-gray-900"
+      className="relative w-full min-w-0 overflow-hidden bg-gray-900"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}
@@ -40,7 +40,7 @@ export default function FeaturedCarousel({ items, onSelect }: Props) {
     >
       <div
         ref={trackRef}
-        className="flex transition-transform duration-500 ease-out"
+        className="flex min-w-0 transition-transform duration-500 ease-out"
         style={{ transform: `translateX(-${index * 100}%)` }}
       >
         {items.map((featured) => {
@@ -51,7 +51,7 @@ export default function FeaturedCarousel({ items, onSelect }: Props) {
             <div key={featured.id} className="w-full shrink-0 relative">
               <button
                 onClick={() => onSelect(product)}
-                className="relative block w-full h-44 sm:h-56 md:h-64 lg:h-72 text-left"
+                className="relative block w-full min-w-0 h-44 sm:h-56 md:h-64 lg:h-72 text-left"
               >
                 {product.image_url ? (
                   <img src={product.image_url} alt={product.title} className="w-full h-full object-cover" />

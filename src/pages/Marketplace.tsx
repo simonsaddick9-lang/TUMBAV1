@@ -162,10 +162,10 @@ export default function Marketplace({ onRequireAuth }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen min-w-0 w-full overflow-x-hidden bg-gray-50 flex flex-col">
       {/* Header */}
       <header className="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm">
-        <div className="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[1600px] min-w-0 w-full mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center">
               <ShoppingBag className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
@@ -243,7 +243,7 @@ export default function Marketplace({ onRequireAuth }: Props) {
         </div>
 
         {/* Mobile search + tabs */}
-        <div className="md:hidden border-t border-gray-100 px-3 py-2 flex items-center gap-2">
+        <div className="md:hidden min-w-0 border-t border-gray-100 px-3 py-2 flex items-center gap-2">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
@@ -312,7 +312,7 @@ export default function Marketplace({ onRequireAuth }: Props) {
       )}
 
       {/* Categories — shown on all sizes (search is in header) */}
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 pt-4 sm:pt-5">
+      <div className="max-w-[1600px] min-w-0 w-full mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 pt-4 sm:pt-5">
         {tab === 'browse' && (
           <div className="flex gap-2 sm:gap-2.5 overflow-x-auto pb-2 mb-1 -mx-3 px-3 sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0 snap-x snap-mandatory scroll-px-3 lg:scroll-px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <CategoryChip label="All" active={activeCategory === 'all'} onClick={() => setActiveCategory('all')} />
@@ -333,7 +333,7 @@ export default function Marketplace({ onRequireAuth }: Props) {
       </div>
 
       {/* Results */}
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 pb-8 sm:pb-10 flex-1">
+      <div className="max-w-[1600px] min-w-0 w-full mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 pb-8 sm:pb-10 flex-1">
         {loading ? (
           <div className="flex justify-center py-20 sm:py-24">
             <Loader2 className="w-7 h-7 sm:w-8 sm:h-8 text-emerald-600 animate-spin" />
@@ -361,7 +361,7 @@ export default function Marketplace({ onRequireAuth }: Props) {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2.5 sm:gap-3 md:gap-4 lg:gap-5">
+          <div className="min-w-0 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-2.5 sm:gap-3 md:gap-4 lg:gap-5">
             {products.map((product) => (
               <ProductCard
                 key={product.id}

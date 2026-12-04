@@ -5,6 +5,7 @@
 - Marketplace/classifieds app ("Tumba Shop") where **sellers** list products with photos and contact info, and **buyers** browse/visit product pages and reach out to sellers.
 - Sellers manage listings through a listing form and have a public-facing seller dashboard.
 - Admins have site-wide management capabilities: editing global support contact details, and deleting a user's products (bulk, per-user).
+- Home page includes hero, hot-deals carousel, categories, and product grid sections.
 
 ## Brand personality & voice
 
@@ -23,6 +24,7 @@
 - Admin panel has a clearly labeled "Delete listings" action beside each user, with a confirmation dialog before bulk removal.
 - Footer on every page shows support email/phone as tappable links (mailto/tel); empty values hidden with Tumba Shop name fallback.
 - Admin-only support contact editor opens via a life-ring icon in the header; two-field form (email, phone) with Publish button; takes effect immediately.
+- **Mobile responsiveness is a priority** (user explicitly requested standard phone responsiveness after overflow issues). Applied fixes to reuse: constrain all major sections (header, hero, carousel, categories, product grid, footer) to viewport width; prevent horizontal overflow at document root; wrap long footer contact text on narrow phones; carousel locked to viewport width.
 
 ## Decisions, constraints & rationale
 
@@ -33,11 +35,13 @@
 - Auth is **Supabase Auth**; 6-char minimum password enforced server-side only.
 - Admin bulk delete removes the user's listings plus related reviews and featured deals, but **keeps the user account active**; implemented as a protected admin operation.
 - Support email/phone stored as site-wide settings keys; DB policies allow admin-only writes, public reads.
+- Admin-status check is an RPC requiring a grant to authenticated users (fixed after a permission error appeared in browser diagnostics); keep this grant in mind for admin features.
 - Storage backend requires live sign-in + real file to fully verify uploads.
 
 ## Open questions & assumptions
 
 - Real photo-upload-to-storage path unverified in-browser (needs live auth + real file).
+- Mobile responsive fixes not yet confirmed by user on a live phone.
 - "Trusted Seller" qualification criteria unspecified.
 - Seller dashboard route/search discoverability beyond "View all items from this seller" not detailed.
 - Assumption: Supabase is configured for auth, db, and file storage.
