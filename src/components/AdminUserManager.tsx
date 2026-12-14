@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X, Loader2, Search, ShieldCheck, ShieldOff, AlertCircle, CheckCircle2, KeyRound, UserX, PackageX } from 'lucide-react';
+import { X, Loader2, Search, ShieldCheck, ShieldOff, AlertCircle, CheckCircle2, KeyRound, UserX, PackageX, Phone, MapPin, CalendarDays } from 'lucide-react';
 import { supabase, type Profile } from '@/lib/supabase';
 
 type Props = {
@@ -175,23 +175,40 @@ export default function AdminUserManager({ onClose }: Props) {
               {filtered.map((user) => (
                 <div
                   key={user.id}
-                  className={`rounded-xl border p-3 flex items-center gap-3 ${user.is_admin ? 'border-blue-200 bg-blue-50/50' : 'border-gray-200 bg-white'}`}
+                  className={`rounded-xl border p-3 ${user.is_admin ? 'border-blue-200 bg-blue-50/50' : 'border-gray-200 bg-white'}`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 text-emerald-700 font-semibold text-sm">
-                    {user.full_name?.charAt(0).toUpperCase() || 'U'}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <p className="text-sm font-semibold text-gray-900 truncate">{user.full_name || 'Unnamed user'}</p>
-                      {user.is_admin && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 shrink-0">
-                          <ShieldCheck className="w-3 h-3" /> Admin
-                        </span>
-                      )}
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 text-emerald-700 font-semibold text-sm">
+                      {user.full_name?.charAt(0).toUpperCase() || 'U'}
                     </div>
-                    <p className="text-xs text-gray-400 truncate">{user.phone || 'No phone'}</p>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="text-sm font-semibold text-gray-900 break-words">{user.full_name || 'Unnamed user'}</p>
+                        {user.is_admin && (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 shrink-0">
+                            <ShieldCheck className="w-3 h-3" /> Admin
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                          {user.phone || 'No phone number'}
+                        </span>
+                        {user.campus && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+                            {user.campus}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1.5 text-gray-400">
+                          <CalendarDays className="w-3.5 h-3.5" />
+                          Joined {new Date(user.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+                  <div className="mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center gap-1.5">
                     <button
                       onClick={() => toggleAdmin(user)}
                       disabled={busyId === user.id}
